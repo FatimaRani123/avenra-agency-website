@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LeadStatus {
+  NEW
+  IN_REVIEW
+  QUALIFIED
+  DECLINED
+}
+
+enum ProjectStatus {
+  DISCOVERY
+  IN_PROGRESS
+  IN_REVIEW
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum PostCoverTheme {
+  LIME
+  BLUE
+  CORAL
+  INK
+}
+
+model Lead {
+  id                 String     @id @default(cuid())
+  name               String     @db.VarChar(100)
+  email              String     @db.VarChar(320)
+  company            String     @db.VarChar(160)
+  service            String     @db.VarChar(120)
+  budget             String     @db.VarChar(80)
+  timeline           String     @db.VarChar(80)
+  message            String     @db.Text
+  status             LeadStatus @default(NEW)
+  userAgent          String?    @db.VarChar(500)
+  referer            String?    @db.VarChar(500)
+  notificationSentAt DateTime?
+  notificationError  String?    @db.VarChar(500)
+  project            Project?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String        @db.VarChar(160)
+  clientName  String        @db.VarChar(120)
+  clientEmail String?       @db.VarChar(320)
+  company     String?       @db.VarChar(160)
+  description String        @db.Text
+  status      ProjectStatus @default(DISCOVERY)
+  progress    Int           @default(0)
+  budget      String?       @db.VarChar(80)
+  startDate   DateTime?
+  targetDate  DateTime?
+  completedAt DateTime?
+  leadId      String?       @unique
+  lead        Lead?         @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  updates     ProjectUpdate[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([clientName])
+}
+
+model ProjectUpdate {
+  id              String   @id @default(cuid())
+  projectId       String
+  title           String   @db.VarChar(160)
+  body            String   @db.Text
+  progress        Int?
+  isClientVisible Boolean  @default(false)
+  createdBy       String?  @db.VarChar(120)
+  project         Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt       DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model Post {
+  id             String         @id @default(cuid())
+  title          String         @db.VarChar(180)
+  slug           String         @unique @db.VarChar(200)
+  excerpt        String         @db.Text
+  content        String         @db.Text
+  category       String         @db.VarChar(80)
+  coverTheme     PostCoverTheme @default(LIME)
+  featured       Boolean        @default(false)
+  status         PostStatus     @default(DRAFT)
+  authorName     String         @default("Avenra") @db.VarChar(80)
+  seoTitle       String?        @db.VarChar(60)
+  seoDescription String?        @db.VarChar(160)
+  publishedAt    DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([category])
+  @@index([featured, publishedAt])
+}

@@ -1,0 +1,5 @@
+# Keep secrets and generated database client code out of Git.
+.env
+.env.local
+.env.*.local
+/generated/prisma

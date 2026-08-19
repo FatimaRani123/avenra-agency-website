@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avenra Step 11 — Production Readiness Patch
 
-## Getting Started
+This patch is designed for your current `Post`-based CMS from Step 10. It adds the missing production routes without replacing your working dashboard, contact form, projects, Prisma schema, or blog source.
 
-First, run the development server:
+## What this fixes
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- `/robots.txt` returns real crawler guidance instead of a 404.
+- `/sitemap.xml` lists public pages and every published post.
+- `/manifest.webmanifest` supplies browser and install metadata.
+- A friendly 404 and runtime-error page replace the generic Next.js fallback.
+- Layout metadata adds canonical URLs, Open Graph defaults, and `ProfessionalService` JSON-LD.
+- `next.config.ts` adds safe response headers and removes the local Turbopack root warning.
+
+## Copy these files into your existing project
+
+Copy the folders and files below into the root of `agency-website`. Allow VS Code to replace files when asked.
+
+```text
+app/
+lib/
+next.config.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Do not copy `node_modules`, `.next`, `.env`, `prisma`, or your existing `app/blog` / `app/(dashboard)` folders.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Test locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Stop the existing development server with `Ctrl + C` in its terminal.
+2. Run `npm run lint`.
+3. Start one server only: `npm run dev`.
+4. Open each route:
 
-## Learn More
+```text
+http://localhost:3000/robots.txt
+http://localhost:3000/sitemap.xml
+http://localhost:3000/manifest.webmanifest
+http://localhost:3000/this-page-does-not-exist
+```
 
-To learn more about Next.js, take a look at the following resources:
+Your sitemap should include a published post such as `/blog/clear-brand-strategy-better-websites`; it must not include dashboard or API routes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before Vercel deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_APP_URL` in Vercel to your final HTTPS domain. Do not use `localhost` in production.

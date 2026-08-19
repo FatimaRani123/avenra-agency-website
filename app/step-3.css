@@ -1,0 +1,84 @@
+/* Step 3: safe motion + icon enhancements. No shadcn primitive overrides. */
+
+.hero-art-reveal {
+  min-width: 0;
+}
+
+.hero-art-reveal > .hero-art {
+  height: 100%;
+}
+
+.nav-cta svg,
+.button svg,
+.text-button svg,
+.case-title a svg,
+.service-arrow svg,
+.insight-list i svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  stroke-width: 1.9;
+}
+
+.service-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.faq-content summary span svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+
+@media (max-width: 650px) {
+  .menu-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mobile-nav {
+    visibility: hidden;
+  }
+
+  .mobile-nav.is-open {
+    visibility: visible;
+  }
+
+  .mobile-nav a {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 24px;
+    letter-spacing: -0.04em;
+  }
+
+  .mobile-nav a > span {
+    color: var(--lime);
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .mobile-nav a > svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mobile-nav .mobile-project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin-top: 17px;
+    padding: 13px 15px;
+    border: 0;
+    border-radius: 99px;
+    color: var(--night);
+    background: var(--lime);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
